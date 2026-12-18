@@ -1,0 +1,49 @@
+<scroll-view scroll-y class="page page-texture" enhanced show-scrollbar="{{false}}">
+  <image src="/images/bg-texture.jpg" mode="widthFix" class="page-bg-img"></image>
+
+  <view class="page-content-wrap">
+    <view class="page-head">
+      <text class="page-head-title">交通指南</text>
+      <text class="page-head-sub">如何到达秦安 · 景区间交通</text>
+    </view>
+
+    <view class="block-light">
+      <text class="block-title">一、外部交通</text>
+      <view class="tp-section" wx:for="{{external}}" wx:key="title">
+        <view class="tp-header">
+          <text class="tp-icon">{{item.icon}}</text>
+          <text class="tp-title">{{item.title}}</text>
+        </view>
+        <text class="tp-text">{{item.content}}</text>
+      </view>
+    </view>
+
+    <view class="zigzag-bar-light"></view>
+
+    <view class="block-medium">
+      <text class="block-title">二、景区间交通</text>
+      <view class="tp-section" wx:for="{{internal}}" wx:key="title">
+        <view class="tp-header">
+          <text class="tp-icon">{{item.icon}}</text>
+          <text class="tp-title">{{item.title}}</text>
+        </view>
+        <text class="tp-text">{{item.content}}</text>
+      </view>
+    </view>
+
+    <view class="zigzag-bar-light"></view>
+
+    <view class="block-light">
+      <text class="block-title">三、出行提示</text>
+      <view class="tp-section" wx:for="{{tips}}" wx:key="title">
+        <view class="tp-header">
+          <text class="tp-icon">{{item.icon}}</text>
+          <text class="tp-title">{{item.title}}</text>
+        </view>
+        <text class="tp-text">{{item.content}}</text>
+      </view>
+    </view>
+
+    <view class="safe-bottom"></view>
+  </view>
+</scroll-view>

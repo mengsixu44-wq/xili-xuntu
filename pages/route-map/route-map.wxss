@@ -1,0 +1,80 @@
+.page { width: 100vw; height: 100vh; position: relative; }
+.full-map { width: 100%; height: 100%; }
+
+.top-overlay {
+  position: absolute; top: 0; left: 0; right: 0;
+  padding: 100rpx 32rpx 28rpx;
+  display: flex; align-items: center;
+}
+.back-btn {
+  width: 60rpx; height: 60rpx; margin-right: 22rpx;
+  background: rgba(255,251,245,0.95);
+  display: flex; align-items: center; justify-content: center;
+  border: 2rpx solid rgba(196,163,98,0.3);
+  border-radius: 10rpx;
+  flex-shrink: 0;
+  box-shadow: 0 4rpx 16rpx rgba(139,115,85,0.08);
+}
+.back-arrow { font-size: 34rpx; color: #2C1810; }
+.route-label {
+  background: rgba(255,251,245,0.95);
+  color: #2C1810; font-size: 30rpx; font-weight: 700;
+  padding: 16rpx 32rpx;
+  border: 2rpx solid rgba(196,163,98,0.28);
+  border-radius: 10rpx;
+  letter-spacing: 3rpx;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+.bottom-ctl {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: rgba(255,255,255,0.65);
+  border-radius: 36rpx 36rpx 0 0;
+  padding: 28rpx 32rpx 24rpx;
+  box-shadow: 0 -8rpx 30rpx rgba(139,115,85,0.08);
+  padding-bottom: calc(28rpx + env(safe-area-inset-bottom));
+}
+
+.legend-strip {
+  display: flex; justify-content: center;
+  padding: 14rpx 0;
+  margin-bottom: 14rpx;
+  background: #FDF8F0;
+  border-radius: 12rpx;
+}
+.legend-item {
+  display: flex; align-items: center;
+  font-size: 26rpx; color: #5A3E28; font-weight: 500;
+  margin: 0 20rpx;
+}
+.leg-dot {
+  width: 16rpx; height: 16rpx;
+  transform: rotate(45deg);
+  margin-right: 10rpx;
+  border-radius: 2rpx;
+}
+
+.stop-strip { white-space: nowrap; padding-top: 6rpx; }
+.stop-pill {
+  display: inline-flex; align-items: center;
+  padding: 16rpx 28rpx; margin-right: 16rpx;
+  border-radius: 32rpx;
+  font-size: 28rpx; color: #5A3E28;
+  background: #FDF8F0;
+  border: 2rpx solid rgba(196,163,98,0.18);
+  transition: all 0.25s ease;
+}
+.stop-pill .pill-idx { margin-right: 12rpx; }
+.stop-pill.on {
+  color: #FFF;
+  border-color: transparent;
+  box-shadow: 0 6rpx 18rpx rgba(139,58,42,0.25);
+}
+.pill-idx {
+  width: 34rpx; height: 34rpx;
+  background: rgba(255,255,255,0.3);
+  border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 22rpx; font-weight: 700;
+  transform: none;
+}

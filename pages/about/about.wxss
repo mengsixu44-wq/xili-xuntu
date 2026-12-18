@@ -1,0 +1,26 @@
+.about-text {
+  display: block; font-size: 30rpx; color: #5A3E28; line-height: 2.3; white-space: pre-wrap;
+  border-left: 4rpx solid rgba(196,163,98,0.35);
+  padding-left: 24rpx;
+  margin-top: 6rpx;
+}
+.about-links { display: flex; margin-top: 24rpx; }
+.about-link {
+  font-size: 28rpx; color: #8B3A2A; font-weight: 600; letter-spacing: 3rpx;
+  padding: 10rpx 0;
+  border-bottom: 2rpx solid rgba(139,58,42,0.25);
+}
+.about-link:active { opacity: 0.5; }
+.honor-list { display: flex; flex-direction: column; padding: 10rpx 0; }
+.honor-item {
+  display: flex; align-items: center;
+  font-size: 30rpx; color: #5A3E28; padding: 12rpx 0;
+  margin-bottom: 10rpx;
+}
+.honor-item:last-child { margin-bottom: 0; }
+.honor-dot {
+  width: 14rpx; height: 14rpx;
+  background: #8B3A2A; transform: rotate(45deg); flex-shrink: 0;
+  box-shadow: 0 0 0 5rpx rgba(139,58,42,0.1);
+  margin-right: 16rpx; border-radius: 2rpx;
+}

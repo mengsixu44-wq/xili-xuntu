@@ -1,0 +1,46 @@
+<scroll-view scroll-y class="page page-texture" enhanced show-scrollbar="{{false}}">
+  <image src="/images/bg-texture.jpg" mode="widthFix" class="page-bg-img"></image>
+
+  <view class="page-content-wrap">
+    <view class="page-head">
+      <text class="page-head-title">秦安特产 · 文创好物</text>
+      <text class="page-head-sub">中国桃之乡 · 中国苹果之乡 · 中国花椒之乡</text>
+    </view>
+
+  <view class="filter-strip">
+    <view class="filter-item {{activeTab === item.key ? 'on' : ''}}"
+      wx:for="{{tabs}}" wx:key="key"
+      bindtap="switchTab" data-key="{{item.key}}">
+      <text>{{item.label}}</text>
+    </view>
+  </view>
+
+  <view class="spec-list">
+    <view class="spec-row anim-in" wx:for="{{filteredList}}" wx:key="id"
+      style="animation-delay: {{index * 0.06}}s;">
+      <view class="spec-left">
+        <image wx:if="{{item.image}}" src="{{item.image}}" mode="aspectFill" class="spec-img-real"></image>
+        <view wx:else style="width:100%;height:100%;{{item.bg}};"></view>
+        <text class="spec-left-label" wx:if="{{!item.image}}">{{item.imageLabel}}</text>
+      </view>
+      <view class="spec-right">
+        <view class="spec-top">
+          <text class="spec-name">{{item.name}}</text>
+          <text class="spec-badge {{item.category}}">{{item.category === 'fruit' ? '果品' : '文创'}}</text>
+        </view>
+        <text class="spec-desc">{{item.summary}}</text>
+
+        <view class="spec-expand" wx:if="{{item.showDetail}}">
+          <text class="spec-full">{{item.description}}</text>
+        </view>
+
+        <view class="spec-toggle" bindtap="toggleDetail" data-id="{{item.id}}">
+          <text class="spec-toggle-text">{{item.showDetail ? '收起' : '了解详情'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="safe-bottom"></view>
+  </view>
+</scroll-view>

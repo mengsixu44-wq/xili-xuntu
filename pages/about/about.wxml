@@ -1,0 +1,53 @@
+<scroll-view scroll-y class="page page-texture" enhanced show-scrollbar="{{false}}">
+  <image src="/images/bg-texture.jpg" mode="widthFix" class="page-bg-img"></image>
+
+  <view class="page-content-wrap">
+    <view class="page-head">
+      <text class="page-head-title">关于秦安</text>
+      <text class="page-head-sub">羲里娲乡 · 成纪圣地</text>
+    </view>
+
+    <view class="block-light">
+      <text class="block-title">走进秦安</text>
+      <text class="about-text">秦安古称"成纪"，位于甘肃省东南部、天水市北部，是中华民族和华夏文明的重要发祥地之一，素有"羲里娲乡"之称。这里拥有距今八千年的大地湾遗址，是女娲文化的诞生地、三国街亭古战场所在地，亦是中国桃之乡、苹果之乡、花椒之乡。秦安地处渭河支流葫芦河流域，黄土高原沟壑纵横间藏着一处处历史遗珍，从新石器时代的彩陶文明到明清古建筑群，从万亩桃花的春日盛景到四时不断的瓜果飘香，这座小城承载着华夏农耕文明的源头记忆。</text>
+      <view class="about-links">
+        <view class="about-link" bindtap="goTransport">查看交通指南 →</view>
+      </view>
+    </view>
+
+    <view class="zigzag-bar-light"></view>
+
+    <view class="block-light">
+      <text class="block-title">历史沿革</text>
+      <text class="about-text">秦安县古称"成纪"，历史悠久，是中华民族和华夏文明的重要发祥地之一。相传人文始祖伏羲、女娲诞生于此，故有"羲里娲乡"之美誉。\n\n距今约7800-4800年的大地湾遗址，完整展示了新石器时代先民的生产生活图景，拥有中国最早的彩陶、旱作农业、宫殿建筑等多项"中国之最"，被列为中国二十世纪百项考古重大发现。\n\n秦安建县始于西汉，至今已有两千余年。三国时期，著名的街亭之战发生于此，诸葛亮挥泪斩马谡的故事为这片土地增添了厚重的历史底色。元代兴国寺、明代文庙、明清上关古街等历史遗存，共同构成了秦安璀璨的文化长廊。</text>
+    </view>
+
+    <view class="zigzag-bar-light"></view>
+
+    <view class="block-medium">
+      <text class="block-title">地理气候</text>
+      <text class="about-text">秦安县位于甘肃省东南部，天水市北部，地处渭河支流葫芦河流域，属陇中黄土高原沟壑区。县城距天水市区约40公里，地理坐标介于东经105°20′-106°02′、北纬34°44′-35°11′之间。\n\n境内以黄土丘陵地貌为主，平均海拔约1500米。气候属温带半湿润气候，四季分明——春季温暖多风，桃花遍野；夏季凉爽宜人，瓜果飘香；秋季天高气爽，苹果红艳；冬季干燥寒冷，偶有雪景。年均气温约10°C，年均降水量约500毫米。\n\n最佳旅游季节为4-10月，其中4月桃花盛开、7-8月蜜桃成熟、9-10月苹果丰收，各具特色。</text>
+    </view>
+
+    <view class="zigzag-bar-light"></view>
+
+    <view class="block-light">
+      <text class="block-title">荣誉称号</text>
+      <view class="honor-list">
+        <view class="honor-item" wx:for="{{honors}}" wx:key="index">
+          <text class="honor-dot"></text>
+          <text>{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="zigzag-bar-light"></view>
+
+    <view class="block-medium">
+      <text class="block-title">到达秦安</text>
+      <text class="about-text">🚄 高铁：秦安站位于县城南部，天定高速铁路经过。从天水南站出发仅需15分钟，从兰州出发约1.5小时，从西安出发约2小时。\n\n🚌 公交：天水和秦安之间有城际公交，从天水汽车站出发约40分钟可达，票价约10元。\n\n🚗 自驾：连霍高速（G30）经过秦安，从天水市区自驾约40分钟，从兰州出发约2.5小时，从西安出发约4小时。\n\n详细交通指南请查看「交通指南」页面。</text>
+    </view>
+
+    <view class="safe-bottom"></view>
+  </view>
+</scroll-view>

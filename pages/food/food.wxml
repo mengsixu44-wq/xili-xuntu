@@ -1,0 +1,53 @@
+<scroll-view scroll-y class="page page-texture" enhanced show-scrollbar="{{false}}">
+  <image src="/images/bg-texture.jpg" mode="widthFix" class="page-bg-img"></image>
+
+  <view class="page-content-wrap">
+    <view class="page-head">
+      <text class="page-head-title">秦安味道</text>
+      <text class="page-head-sub">酸辣醇香 · 千年滋味</text>
+    </view>
+
+  <view class="food-list">
+    <view class="food-row anim-in" wx:for="{{foods}}" wx:key="id"
+      style="animation-delay: {{index * 0.06}}s;">
+      <view class="food-img-area">
+        <view wx:if="{{!item.imgLoaded && !item.imgError}}" class="food-img-skeleton"></view>
+        <image wx:if="{{item.image && !item.imgError}}"
+          src="{{item.image}}"
+          mode="aspectFill"
+          class="food-img-real {{item.imgLoaded ? 'img-show' : 'img-hide'}}"
+          bindload="onImgLoad"
+          binderror="onImgError"
+          data-id="{{item.id}}"></image>
+        <view wx:else class="food-img-fallback" style="background: {{item.bg}};">
+        </view>
+        <text class="food-img-label">{{item.name}}</text>
+      </view>
+      <view class="food-main">
+        <view class="food-top">
+          <text class="food-name">{{item.name}}</text>
+          <text class="food-cat">{{item.category}}</text>
+        </view>
+        <text class="food-desc">{{item.summary}}</text>
+
+        <view class="food-expand" wx:if="{{item.showDetail}}">
+          <text class="food-rec">{{item.recommend}}</text>
+          <view class="food-shops">
+            <text class="food-shop" wx:for="{{item.shops}}" wx:for-item="s" wx:key="*this">{{s}}</text>
+          </view>
+        </view>
+
+        <view class="food-toggle" bindtap="toggleDetail" data-id="{{item.id}}">
+          <text class="food-toggle-text">{{item.showDetail ? '收起' : '推荐去处'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="safe-bottom"></view>
+  </view>
+</scroll-view>
+
+<view class="ai-float-btn" bindtap="goAssistant">
+  <text class="ai-float-icon">🤖</text>
+</view>

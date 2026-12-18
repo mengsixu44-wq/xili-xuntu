@@ -1,0 +1,42 @@
+<view class="page chat-page">
+  <!-- 顶部栏 -->
+  <view class="chat-header">
+    <view class="chat-avatar">🤖</view>
+    <view class="chat-header-text">
+      <text class="chat-header-title">秦安旅游小助手</text>
+      <text class="chat-header-sub">DeepSeek AI · 随时为你推荐</text>
+    </view>
+  </view>
+
+  <!-- 消息列表 -->
+  <scroll-view scroll-y class="chat-body" scroll-into-view="{{scrollToView}}" enhanced show-scrollbar="{{false}}">
+    <view class="msg-list">
+      <view class="msg-row {{item.role}}" wx:for="{{messages}}" wx:key="index" id="msg-{{index}}">
+        <view class="msg-avatar">{{item.role === 'assistant' ? '🤖' : '👤'}}</view>
+        <view class="msg-bubble {{item.role}}">
+          <text class="msg-text" wx:if="{{item.typing}}">
+            <text class="typing-dot">●</text>
+            <text class="typing-dot">●</text>
+            <text class="typing-dot">●</text>
+          </text>
+          <text class="msg-text" wx:else>{{item.content}}</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 快捷标签 -->
+  <view class="quick-chips" wx:if="{{messages.length <= 1}}">
+    <view class="chip" wx:for="{{quickQuestions}}" wx:key="index" bindtap="quickAsk" data-q="{{item}}">
+      <text>{{item}}</text>
+    </view>
+  </view>
+
+  <!-- 输入栏 -->
+  <view class="chat-input-bar">
+    <input class="chat-input" value="{{inputText}}" placeholder="输入你的需求..." bindinput="onInput" confirm-type="send" bindconfirm="sendMessage" placeholder-class="input-placeholder" maxlength="500"/>
+    <view class="send-btn {{inputText ? 'active' : ''}}" bindtap="sendMessage">
+      <text>发送</text>
+    </view>
+  </view>
+</view>

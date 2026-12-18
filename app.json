@@ -1,0 +1,37 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/attractions/attractions",
+    "pages/attraction-detail/attraction-detail",
+    "pages/routes/routes",
+    "pages/route-map/route-map",
+    "pages/food/food",
+    "pages/specialties/specialties",
+    "pages/assistant/assistant",
+    "pages/about/about",
+    "pages/transport/transport"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#F5EFE3",
+    "navigationBarTitleText": "羲里寻途",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F5EFE3"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#6B5E53",
+    "selectedColor": "#F0E8D8",
+    "backgroundColor": "#FFFBF5",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "首页" },
+      { "pagePath": "pages/attractions/attractions", "text": "景点" },
+      { "pagePath": "pages/routes/routes", "text": "路线" },
+      { "pagePath": "pages/food/food", "text": "美食" }
+    ]
+  },
+  "permission": {
+    "scope.userLocation": { "desc": "用于在地图上显示您的位置和附近景点" }
+  },
+  "sitemapLocation": "sitemap.json"
+}

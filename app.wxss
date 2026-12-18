@@ -1,0 +1,209 @@
+/*
+ * 羲里寻途 v8 — 新中式国潮精致风
+ * 提取参考图元素：暖色弥散阴影 + 大圆角 + 金色装饰 + 充足留白
+ */
+
+/* ═══ 基础 ═══ */
+page {
+  background-color: #FDF8F0;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'STSong', 'SimSun', sans-serif;
+  color: #2C1810;
+  font-size: 28rpx;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page-texture {
+  background-color: transparent;
+}
+
+/* ═══ 纹样分隔条 — 金珠虚线 ═══ */
+.zigzag-bar {
+  height: 8rpx;
+  background: radial-gradient(circle 3rpx, rgba(196,163,98,0.5) 30%, transparent 30%);
+  background-size: 22rpx 8rpx;
+  margin: 12rpx 0;
+}
+.zigzag-bar-light {
+  height: 6rpx;
+  background: radial-gradient(circle 2rpx, rgba(196,163,98,0.35) 30%, transparent 30%);
+  background-size: 28rpx 6rpx;
+  margin: 8rpx 0;
+}
+
+/* ═══ 装饰分段符 ═══ */
+.section-divider {
+  display: flex; align-items: center; justify-content: center;
+  padding: 16rpx 0;
+}
+.section-divider::before,
+.section-divider::after {
+  content: '';
+  width: 80rpx; height: 2rpx;
+  background: rgba(196,163,98,0.3);
+}
+.section-divider-diamond {
+  width: 12rpx; height: 12rpx;
+  background: #C4A362; transform: rotate(45deg);
+  margin: 0 20rpx; opacity: 0.6;
+}
+
+/* ═══ 区块体系 ═══ */
+.block-light, .block-medium, .block-warm {
+  padding: 44rpx 36rpx;
+  background: rgba(255,255,255,0.65);
+  border-radius: 28rpx;
+  margin: 0 24rpx 36rpx;
+  border: 2rpx solid rgba(196,163,98,0.25);
+  box-shadow: 0 10rpx 32rpx rgba(139,115,85,0.10);
+  position: relative;
+}
+
+/* ═══ 区块标题 — 宋体 + 左侧朱红竖线 ═══ */
+.block-title {
+  display: flex; align-items: center;
+  font-family: 'STSong', 'SimSun', 'Noto Serif SC', serif;
+  font-size: 40rpx; font-weight: normal;
+  color: #3A2010;
+  margin-bottom: 32rpx;
+  padding-left: 22rpx;
+  position: relative;
+  letter-spacing: 6rpx;
+}
+.block-title::before {
+  content: '';
+  position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+  width: 6rpx; height: 34rpx;
+  background: #8B3A2A;
+  border-radius: 3rpx;
+}
+/* 标题下的金色细线 */
+.block-title::after {
+  content: '';
+  position: absolute; left: 0; bottom: -8rpx;
+  width: 50rpx; height: 2rpx;
+  background: rgba(196,163,98,0.4);
+}
+
+/* ═══ 页面大标题 ═══ */
+.page-head {
+  text-align: center;
+  padding: 72rpx 32rpx 48rpx;
+  background: linear-gradient(180deg, rgba(255,255,255,0.5) 0%, rgba(253,248,240,0.2) 100%);
+  position: relative;
+}
+/* 顶部金色装饰线 */
+.page-head::before {
+  content: '';
+  display: block; width: 60rpx; height: 4rpx;
+  background: #C4A362;
+  margin: 0 auto 20rpx;
+  border-radius: 2rpx;
+}
+.page-head-title {
+  display: inline-block;
+  font-family: 'STSong', 'SimSun', 'Noto Serif SC', serif;
+  font-size: 54rpx; font-weight: normal;
+  color: #3A2010;
+  letter-spacing: 14rpx;
+  padding-bottom: 18rpx;
+  position: relative;
+}
+.page-head-title::after {
+  content: '';
+  position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 90rpx; height: 3rpx;
+  background: linear-gradient(90deg, transparent, #C4A362, transparent);
+}
+.page-head-sub {
+  display: block;
+  font-size: 26rpx; color: #8B7355;
+  margin-top: 18rpx; letter-spacing: 8rpx;
+}
+
+/* ═══ 背景图 + 内容覆盖层 ═══ */
+.page-bg-img {
+  width: 100%;
+  display: block;
+}
+.page-content-wrap {
+  margin-top: -1350rpx;
+  position: relative;
+  z-index: 1;
+}
+
+/* ═══ 标签 ═══ */
+.tag {
+  display: inline-flex; padding: 8rpx 20rpx;
+  font-size: 22rpx; font-weight: 500;
+  margin-right: 12rpx; margin-bottom: 8rpx;
+  border-radius: 8rpx;
+}
+.tag-red   { color: #8B3A2A; border: 2rpx solid rgba(139,58,42,0.2); background: rgba(139,58,42,0.05); }
+.tag-gold  { color: #A08050; border: 2rpx solid rgba(196,163,98,0.25); background: rgba(196,163,98,0.06); }
+.tag-green { color: #5A7E58; border: 2rpx solid rgba(90,126,88,0.2); background: rgba(90,126,88,0.05); }
+
+/* ═══ 按钮 ═══ */
+.btn-primary {
+  background: linear-gradient(135deg, #B04A38 0%, #8B3A2A 100%); color: #FFF;
+  padding: 28rpx 48rpx; text-align: center;
+  font-size: 32rpx; font-weight: 600; border: none;
+  border-radius: 50rpx;
+  box-shadow: 0 10rpx 28rpx rgba(139,58,42,0.22);
+  letter-spacing: 2rpx;
+}
+.btn-primary:active { opacity: 0.9; }
+.btn-outline {
+  background: transparent; color: #8B3A2A;
+  border: 2rpx solid #8B3A2A;
+  padding: 24rpx 40rpx; text-align: center;
+  font-size: 30rpx; font-weight: 600;
+  border-radius: 50rpx;
+  letter-spacing: 2rpx;
+}
+
+/* ═══ 信息行 ═══ */
+.info-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 26rpx 0;
+  border-bottom: 1rpx solid rgba(196,163,98,0.2);
+}
+.info-row:last-child { border-bottom: none; }
+.info-key { font-size: 26rpx; color: #8B7355; }
+.info-val { font-size: 28rpx; color: #2C1810; font-weight: 600; }
+
+/* ═══ 入场动画 ═══ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40rpx); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.anim-in { animation: fadeUp 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94) both; }
+
+/* ═══ 骨架屏 — 暖化 ═══ */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #EDE0D0 25%, #F5EDE0 50%, #EDE0D0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  border-radius: 10rpx;
+}
+.skeleton-img { width: 100%; height: 220rpx; }
+.skeleton-title { height: 34rpx; width: 70%; margin-bottom: 12rpx; }
+.skeleton-text { height: 24rpx; width: 50%; margin-bottom: 10rpx; }
+.skeleton-tag { height: 28rpx; width: 100rpx; display: inline-block; margin-right: 10rpx; }
+.skeleton-block { padding: 44rpx 36rpx; background: rgba(255,255,255,0.65); border-radius: 28rpx; }
+.skeleton-card { padding: 20rpx; background: rgba(255,255,255,0.65); border: 2rpx solid rgba(196,163,98,0.18); margin-bottom: 24rpx; border-radius: 20rpx; }
+
+/* ═══ 安全区 ═══ */
+.safe-bottom {
+  height: 56rpx;
+  height: calc(56rpx + constant(safe-area-inset-bottom));
+  height: calc(56rpx + env(safe-area-inset-bottom));
+}
+
+/* ═══ 图片加载过渡 ═══ */
+.img-show { opacity: 1; }
+.img-hide { opacity: 0; }

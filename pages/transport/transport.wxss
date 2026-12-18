@@ -1,0 +1,16 @@
+.tp-section { margin-bottom: 36rpx; }
+.tp-section:last-child { margin-bottom: 0; }
+.tp-header {
+  display: flex; align-items: center; margin-bottom: 12rpx;
+  padding-bottom: 12rpx;
+  border-bottom: 2rpx solid rgba(196,163,98,0.22);
+}
+.tp-icon { font-size: 36rpx; margin-right: 16rpx; }
+.tp-title { font-size: 32rpx; font-weight: 700; color: #2C1810; }
+.tp-text {
+  display: block; font-size: 28rpx; color: #5A3E28; line-height: 2.1;
+  white-space: pre-wrap;
+  border-left: 4rpx solid rgba(196,163,98,0.3);
+  padding-left: 24rpx;
+  margin-top: 8rpx;
+}

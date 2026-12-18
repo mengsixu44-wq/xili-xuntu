@@ -1,0 +1,32 @@
+<view class="page">
+  <map id="fullMap" class="full-map"
+    latitude="{{centerLat}}" longitude="{{centerLng}}"
+    markers="{{markers}}" polyline="{{polyline}}"
+    show-location="{{true}}" scale="{{mapScale}}"
+    bindmarkertap="onMarkerTap">
+  </map>
+
+  <cover-view class="top-overlay">
+    <cover-view class="back-btn" bindtap="goBack">
+      <cover-view class="back-arrow">←</cover-view>
+    </cover-view>
+    <cover-view class="route-label">{{currentRoute.name}}</cover-view>
+  </cover-view>
+
+  <view class="bottom-ctl">
+    <view class="legend-strip">
+      <view class="legend-item"><view class="leg-dot" style="background:#8B3A2A;"></view><text>一日游</text></view>
+      <view class="legend-item"><view class="leg-dot" style="background:#C4A362;"></view><text>二日游</text></view>
+      <view class="legend-item"><view class="leg-dot" style="background:#5A8A6A;"></view><text>乡村游</text></view>
+    </view>
+    <scroll-view scroll-x class="stop-strip" enhanced show-scrollbar="{{false}}" enable-flex>
+      <view class="stop-pill {{activeStop === index ? 'on' : ''}}"
+        wx:for="{{stopList}}" wx:key="index"
+        bindtap="focusStop" data-index="{{index}}"
+        style="{{activeStop === index ? 'background: ' + currentRoute.color + ';' : ''}}">
+        <text class="pill-idx">{{index + 1}}</text>
+        <text>{{item.name}}</text>
+      </view>
+    </scroll-view>
+  </view>
+</view>

@@ -1,0 +1,96 @@
+<scroll-view scroll-y class="page-scroll" enhanced show-scrollbar="{{false}}">
+  <view class="map-stage">
+    <map id="routeMap" class="route-map"
+      latitude="{{centerLat}}" longitude="{{centerLng}}"
+      markers="{{markers}}" polyline="{{polyline}}"
+      show-location="{{true}}" scale="{{mapScale}}"
+      bindmarkertap="onMarkerTap">
+    </map>
+    <cover-view class="map-badge">点击标记查看景点</cover-view>
+    <view class="route-tabs">
+      <view class="route-tab {{activeRoute === item.id ? 'on' : ''}}"
+        wx:for="{{allRoutes}}" wx:key="id"
+        bindtap="switchRoute" data-id="{{item.id}}">
+        <text>{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="detail-sheet">
+    <view class="sheet-head">
+      <text class="sheet-name">{{currentRoute.name}}</text>
+      <view class="sheet-badge">{{currentRoute.days}}日游</view>
+    </view>
+    <text class="sheet-sub">{{currentRoute.summary}}</text>
+
+    <!-- 摘要数据条 -->
+    <view class="stats-bar" wx:if="{{currentRoute.stats}}">
+      <view class="stats-item">
+        <text class="stats-val">{{currentRoute.stats.stops}}个</text>
+        <text class="stats-key">站点</text>
+      </view>
+      <view class="stats-div"></view>
+      <view class="stats-item">
+        <text class="stats-val">{{currentRoute.stats.duration}}</text>
+        <text class="stats-key">时长</text>
+      </view>
+      <view class="stats-div"></view>
+      <view class="stats-item">
+        <text class="stats-val">{{currentRoute.stats.distance}}</text>
+        <text class="stats-key">距离</text>
+      </view>
+    </view>
+
+    <view class="zigzag-bar-light"></view>
+
+    <view class="stl">
+      <view class="stl-node" wx:for="{{currentRoute.stops}}" wx:key="index">
+        <view class="stl-left">
+          <text class="stl-num">{{ordinals[index]}}</text>
+          <view class="stl-diamond" style="background: {{currentRoute.color}};"></view>
+          <view class="stl-line" wx:if="{{index < currentRoute.stops.length - 1}}"></view>
+        </view>
+        <view class="stl-right" bindtap="onStopTap" data-aid="{{item.attractionId}}">
+          <view class="stl-head">
+            <text class="stl-name">{{stopNames[index]}}</text>
+            <text class="stl-time">{{item.time}}</text>
+          </view>
+          <text class="stl-tip">{{item.tips}}</text>
+          <text class="stl-travel" wx:if="{{item.travel}}">→ {{item.travel}} →</text>
+          <text class="stl-tap-hint">点击查看详情 →</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="zigzag-bar-light"></view>
+
+    <view class="tip-box">
+      <text class="block-title" style="margin-bottom:14rpx;">出行贴士</text>
+      <text class="tip-text">{{currentRoute.tips}}</text>
+      <text class="tip-trans">{{currentRoute.transport}}</text>
+    </view>
+
+    <view class="zigzag-bar"></view>
+
+    <text class="block-title">四时之美</text>
+    <scroll-view scroll-x class="season-scroll" enhanced show-scrollbar="{{false}}">
+      <view class="season-card" wx:for="{{seasons}}" wx:key="name"
+        style="border-left: 4rpx solid {{item.color}};">
+        <text class="season-name" style="color: {{item.color}};">{{item.name}}</text>
+        <text class="season-months">{{item.months}}</text>
+        <text class="season-desc">{{item.desc}}</text>
+      </view>
+      <view style="width: 16rpx; flex-shrink: 0;"></view>
+    </scroll-view>
+
+    <button class="btn-outline" bindtap="openFullMap" style="width:100%; margin-top:20rpx;">
+      查看完整路线图
+    </button>
+    <view class="safe-bottom"></view>
+  </view>
+</scroll-view>
+
+<!-- 悬浮 AI 按钮 -->
+<view class="ai-float-btn" bindtap="goAssistant">
+  <text class="ai-float-icon">🤖</text>
+</view>
